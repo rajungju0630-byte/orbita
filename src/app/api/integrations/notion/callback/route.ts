@@ -5,12 +5,22 @@ function isMissingOAuthValue(value: string | undefined) {
   return !value || value.startsWith("your_");
 }
 
+function getAppOrigin(request: Request) {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  if (appUrl) {
+    return appUrl.replace(/\/$/, "");
+  }
+
+  return new URL(request.url).origin;
+}
+
 /**
  * Notion OAuth 콜백
  * code를 access_token으로 교환 후 integrations 테이블에 저장
  */
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  const origin = getAppOrigin(request);
   const code = searchParams.get("code");
   const state = searchParams.get("state");
   const error = searchParams.get("error");
