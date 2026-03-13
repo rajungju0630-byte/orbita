@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/jungjura/Developer/**)",
+      "Bash(npx create-next-app@latest orbita-temp --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-git)",
+      "Bash(cd /Users/jungjura/Developer && npx create-next-app@latest orbita-temp --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-git --no-turbopack 2>&1)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "Bash(for dir:*)",
+      "Bash(do echo:*)",
+      "Read(//Users/jungjura/Developer/orbita/src/app/**)",
+      "Bash(done)"
+    ]
+  }
+}
